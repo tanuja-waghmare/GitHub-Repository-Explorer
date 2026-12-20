@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="GitHub Repository Explorer - Explore GitHub profiles and discover public repositories.">
+
+    <title>GitHub Repository Explorer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+   
+    <header class="navbar">
+
+        <div class="logo">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub Explorer</span>
+        </div>
+
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+            class="github-link">
+            GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+    </header>
+
+
+    
+    <main class="container">
+
+        
+        <section class="hero">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-code"></i>
+                Developer Discovery Platform
+            </div>
+
+            <h1>
+                Explore GitHub<br>
+                <span>Repositories</span>
+            </h1>
+
+            <p>
+                Discover developers, explore their projects,
+                and find interesting repositories from GitHub.
+            </p>
+
+        </section>
+
+
+        
+        <section class="search-section">
+
+            <form id="searchForm" class="search-box">
+
+                <i class="fa-brands fa-github search-icon"></i>
+
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Enter GitHub username..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchButton">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </form>
+
+            <p class="search-hint">
+                Example: octocat, torvalds, or gaearon
+            </p>
+
+        </section>
+
+
+        
+        <section id="loading" class="loading hidden">
+
+            <div class="spinner"></div>
+
+            <p>Fetching GitHub profile and repositories...</p>
+
+        </section>
+
+
+        
+        <section id="errorMessage" class="error-message hidden">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <p id="errorText"></p>
+
+        </section>
+
+
+        
+        <section id="emptyState" class="empty-state">
+
+            <i class="fa-brands fa-github"></i>
+
+            <h2>Start Exploring</h2>
+
+            <p>
+                Enter a GitHub username above to discover
+                their profile and public repositories.
+            </p>
+
+        </section>
+
+
+        
+        <section id="resultsSection" class="results hidden">
+
+
+            
+            <div class="profile-card">
+
+                <div class="profile-main">
+
+                    <img
+                        id="profileAvatar"
+                        src=""
+                        alt="GitHub profile avatar"
+                    >
+
+                    <div class="profile-info">
+
+                        <h2 id="profileName">Developer Name</h2>
+
+                        <a id="profileUsername"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            @username
+                        </a>
+
+                        <p id="profileBio">
+                            Developer biography
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-details">
+
+                    <span id="profileLocation">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Location
+                    </span>
+
+                    <span id="profileCompany">
+                        <i class="fa-solid fa-building"></i>
+                        Company
+                    </span>
+
+                    <span id="profileJoined">
+                        <i class="fa-regular fa-calendar"></i>
+                        Joined
+                    </span>
+
+                </div>
+
+
+                <div class="profile-stats">
+
+                    <div class="stat-item">
+
+                        <strong id="followersCount">0</strong>
+
+                        <span>Followers</span>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <strong id="followingCount">0</strong>
+
+                        <span>Following</span>
+
+                    </div>
+
+                    <div class="stat-item">
+
+                        <strong id="reposCount">0</strong>
+
+                        <span>Repositories</span>
+
+                    </div>
+
+                </div>
+
+                <a id="viewProfile"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="view-profile">
+
+                    View GitHub Profile
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+
+            
+            <section class="repository-section">
+
+                <div class="repository-header">
+
+                    <div>
+
+                        <h2>Public Repositories</h2>
+
+                        <p>Explore the developer's projects.</p>
+
+                    </div>
+
+
+                    <select id="sortSelect" aria-label="Sort repositories">
+
+                        <option value="updated">Recently Updated</option>
+
+                        <option value="stars">Most Stars</option>
+
+                        <option value="name">Repository Name</option>
+
+                    </select>
+
+                </div>
+
+
+                <div id="repositoryList" class="repository-grid">
+
+                </div>
+
+
+                <div id="noRepositories" class="no-repositories hidden">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                    <h3>No repositories found</h3>
+
+                    <p>This user has no public repositories.</p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    
+    <footer>
+
+        <p>
+            Built with
+            <i class="fa-solid fa-heart"></i>
+            using HTML, CSS, JavaScript and GitHub API.
+        </p>
+
+        <p>GitHub Repository Explorer © 2026</p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
